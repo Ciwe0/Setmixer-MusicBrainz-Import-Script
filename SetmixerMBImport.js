@@ -4,6 +4,8 @@
 // @version      2025-08-31
 // @description  Add a button on Setmixer pages to open MusicBrainz release editor with pre-filled data for the selected release
 // @author       Ciwe
+// @downloadURL  https://raw.github.com/Ciwe0/Setmixer-MusicBrainz-Import-Script/refs/heads/main/SetmixerMBImport.js
+// @updateURL    https://raw.github.com/Ciwe0/Setmixer-MusicBrainz-Import-Script/refs/heads/main/SetmixerMBImport.js
 // @match        https://listen.setmixer.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=setmixer.com
 // @grant        none
@@ -40,9 +42,6 @@
             var Location = extractLocation();
             var ReleaseDate = extractDate();
             var Title = ReleaseDate.concat(": ",Location);
-            alert(Tracks);
-            alert(Artist);
-            alert(Title);
             createForm(Title,Tracks,ReleaseDate);
         });
 
@@ -224,12 +223,12 @@
         add_field("name",Title);
         add_field("artist_credit.names.0.name",extractArtist());
         for(var i =0; i<Tracks.length;i++){
-           add_field("mediums.0.track." + i +".name", Tracks[i].split(",")[0]);
+            add_field("mediums.0.track." + i +".name", Tracks[i].split(",")[0]);
             add_field("mediums.0.track." + i +".length", Tracks[i].split(",")[1]);
             add_field("mediums.0.track." + i +".number", i+1);
         }
-        editNote += "Imported using Ciwe's Setmixer import script (). Please report any issues with the import script here: ";
-    add_field("edit_note", editNote);
+        editNote = "Imported using Ciwe's Setmixer import script (https://github.com/Ciwe0/Setmixer-MusicBrainz-Import-Script/blob/main/SetmixerMBImport.js)";
+        add_field("edit_note", editNote);
         document.body.appendChild(releaseForm);
         releaseForm.submit();
     }
